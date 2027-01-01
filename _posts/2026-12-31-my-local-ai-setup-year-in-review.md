@@ -28,7 +28,7 @@ With that, let's do a quick walk through of my setup at the end of 2026.
 
 With my opinions out of the way, here is what my hardware looks like, on which this post is heavily pivoted on.
 
-| | |
+| Component | Model |
 | --- | --- |
 | CPU | AMD Ryzen 7 9800X3D |
 | GPU | AMD Radeon RX 7900 XTX 24GB VRAM |
@@ -41,7 +41,7 @@ Of course, of which, my GPU with 24GB of VRAM matters the most, but recently the
 
 I've been following the LLM scene for the past few years. In the beginning when ChatGPT 3.5 became popular, everyone raved about its coding capabilities, but in my opinion, it only produced negative productivity. In other words, it would be quicker for me to code than handing it to AI and then having to fix its code later. I feel the first model that produced positive productivity was Claude 3.5 Sonnet, and progress has been made steadily then. On the local side, I've been experimenting with local models with my github project over time and had some brief writings about them.
 
-| | |
+| Model | Project |
 | --- | --- |
 | [Devstral](https://mistral.ai/news/devstral/), [Qwen 3 Coder](https://huggingface.co/collections/Qwen/qwen3-coder) | [initialxy-points](https://github.com/initialxy/initialxy-points) |
 | [Qwen 3.5](https://huggingface.co/collections/Qwen/qwen35) | [initialxy-scraper](https://github.com/initialxy/initialxy-scraper) |
@@ -62,7 +62,7 @@ Overall, even with local models, I feel we have reached a point where coding inv
 
 Like I already discussed above, we saw absolutely *tons* of inference engine this year, and we are moving towards a trend where an engine is built and optimized for a specific hardware, specific model and even specific quant. [llama.cpp](https://github.com/ggml-org/llama.cpp) is still thriving as a general purpose engine, and surely it still has its purpose. But you could squeeze a lot of performance out of specialized engines, especially on the MoE front, where expert layers can be offloaded to system RAM then streamed fairly efficiently. llama.cpp introduced expert layer streaming recently, which I tested it out, but it's still significantly behind something like [Strata](https://github.com/niko1221/strata). Here is the list of engines I tried:
 
-| | |
+| Engine | Comment |
 | --- | --- |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | The GOAT |
 | [llama-cpp-rdna-bootsts](https://github.com/stew675/llama-cpp-rdna-boosts) | Optimization for RDNA cards on llama.cpp. While in my unscientific measure, it does seem to be a bit faster (about 5% to 10%), but not enough to justify keeping it applied over mainline llama.cpp |
