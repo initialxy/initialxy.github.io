@@ -12,7 +12,7 @@ tags: [MachineLearning, LLM, LoRA]
 
 At work, we are effectively forced to adopt AI for everything, just like every company these days. I'm not against AI use, as I adopted AI as a coding tool. I subscribe to [Linus Torvalds's guidance](https://www.techradar.com/pro/linux-rules-on-using-ai-generated-code-copilot-is-ok-but-humans-must-take-full-responsibility-for-the-contribution) that human author is still fully responsible for their code. However I do find annoyance in being forced to use AI in applications where I don't think it is sensible and then being pushed to deliver a target that neither measures productivity output nor based in reality.
 
-Regarding generative image and video AI, I *really* don't want to get into this debate of whether AI art should be considered art or if there are copyright issues. I explore these as a personal hobby only. For this reason, I follow a strict policy of never releasing any of my training samples nor results. In the past, I've written some technical posts around these, but I deliberately withheld outputs.
+Regarding generative image and video AI, I *really* don't want to get into this debate of whether AI art should be considered art or its issues around copyrights. I will leave it to the wider community to reach a consensus. I want to emphasize that I play with these only as a personal hobby. For this reason, I follow a strict policy of never releasing any of my training samples nor results. In the past, I've written some technical posts around these, but I deliberately withheld outputs.
 
 With that, let's do a quick walk through of my setup at the end of 2026.
 
