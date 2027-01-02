@@ -141,39 +141,25 @@ Lately, there has been some concerns around telemetry from ComfyUI, so I made a 
 #!/bin/bash
 
 # Sandboxed ComfyUI + browser in one private network namespace.
-# The server has no incoming/outgoing network access; chrome talks to it
-# over loopback and reaches the desktop via X11 unix sockets.
 
 PORT=8188
 
-unshare -Urn bash -c '
+unshare -Un --map-current-user --keep-caps bash -c '
 ip link set lo up
 PORT=$1
-TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 venv/bin/python main.py --offline --use-flash-attention --enable-dynamic-vram --port "$PORT" &
+DROP="setpriv --inh-caps=-all --ambient-caps=-all --bounding-set=-all"
+TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 $DROP venv/bin/python main.py --offline --use-flash-attention --enable-dynamic-vram --port "$PORT" &
 SERVER=$!
 trap "kill $SERVER 2>/dev/null" EXIT
 for i in $(seq 1 300); do
     curl -s -o /dev/null "http://127.0.0.1:$PORT/system_stats" && break
     sleep 1
 done
-# Chrome runs in a nested user namespace as a non-root uid so its own
-# sandbox stays enabled; it stays inside the same network namespace.
-python3 - "$PORT" <<'"'"'EOF'"'"'
-import ctypes, os, sys
-libc = ctypes.CDLL("libc.so.6", use_errno=True)
-libc.unshare(0x10000000)  # CLONE_NEWUSER
-open("/proc/self/setgroups", "w").write("deny")
-open("/proc/self/gid_map", "w").write("1000 0 1")
-open("/proc/self/uid_map", "w").write("1000 0 1")
-port = sys.argv[1]
-os.execv("/usr/bin/google-chrome-stable", [
-    "google-chrome-stable",
-    f"--app=http://127.0.0.1:{port}",
-    f"--user-data-dir={os.getcwd()}/.chrome-comfy",
-    "--no-first-run",
-    "--no-default-browser-check",
-])
-EOF
+$DROP /usr/bin/google-chrome-stable \
+    "--app=http://127.0.0.1:$PORT" \
+    "--user-data-dir=$PWD/.chrome-comfy" \
+    --no-first-run \
+    --no-default-browser-check
 ' _ "$PORT"
 ```
 
